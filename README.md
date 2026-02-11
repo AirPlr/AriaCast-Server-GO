@@ -5,7 +5,7 @@
 ![Go Version](https://img.shields.io/badge/Go-1.21+-00ADD8?style=flat&logo=go)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
-AriaCast Server (Go) is a lightweight, high-performance reimplementation of the [Python AriaCast Server](https://github.com/AirPlr/Ariacast-server). It transforms any device into a network audio receiver with real-time metadata synchronization, remote control, and Music Assistant integration.
+AriaCast Server (Go) is a lightweight, high-performance reimplementation of the [Python AriaCast Server](https://github.com/AirPlr/Ariacast-server-python). It transforms any device into a network audio receiver with real-time metadata synchronization, remote control, and Music Assistant integration.
 
 **Why Go?** This implementation offers:
 - ⚡ **Better Performance** - Lower CPU usage and memory footprint
@@ -15,7 +15,7 @@ AriaCast Server (Go) is a lightweight, high-performance reimplementation of the 
 
 ## 🔗 Related Projects
 
-- **[AriaCast Server (Python)](https://github.com/AirPlr/Ariacast-server)** - Original implementation with web dashboard and local audio playback
+- **[AriaCast Server (Python)](https://github.com/AirPlr/Ariacast-server-python)** - Original implementation with web dashboard and local audio playback
 - **[AriaCast Music Assistant Plugin](https://github.com/AirPlr/AriaCast-Receiver-MusicAssistant)** - Music Assistant provider integration
 
 ## ✨ Features
@@ -45,7 +45,7 @@ AriaCast Server (Go) is a lightweight, high-performance reimplementation of the 
 
 ### Pre-compiled Binaries (Recommended)
 
-Download the binary for your platform from the `bin/` directory:
+Download the binary for your platform from the Releases
 
 ```bash
 # macOS (Intel)
@@ -68,14 +68,14 @@ Download the binary for your platform from the `bin/` directory:
 
 ```bash
 # Clone the repository
-git clone https://github.com/AirPlr/Ariacast-go.git
-cd Ariacast-go
+git clone https://github.com/AirPlr/Ariacast-Server-GO.git
+cd Ariacast-Server-GO
 
 # Build
-go build -o ariacast main.go
+./build.sh
 
 # Run
-./ariacast --pipe /tmp/music_assistant.pcm
+./ariacast_OS_ARCH --web
 ```
 
 ## 🎯 Usage
@@ -83,7 +83,7 @@ go build -o ariacast main.go
 ### Basic Usage (Pipe Mode)
 For Music Assistant integration:
 ```bash
-./ariacast --pipe /tmp/music_assistant.pcm
+./ariacast_OS_ARCH --pipe /tmp/music_assistant.pcm
 ```
 
 The server will:
@@ -92,19 +92,12 @@ The server will:
 - Listen for WebSocket connections on port 12889
 - Write silence when playback is paused
 
-### With Web Dashboard
-```bash
-./ariacast --pipe /tmp/music_assistant.pcm --web
-```
-
-Access the web player at: `http://localhost:8080`
 
 ### Standalone (No Pipe)
 ```bash
-./ariacast
+./ariacast_OS_ARCH --web
 ```
-
-Audio data will be received but not written to any output (useful for metadata relay or development).
+Access the web player at: `http://localhost:8080`
 
 ## 📡 API Reference
 
@@ -330,14 +323,14 @@ MIT License - see LICENSE file for details
 
 ## 🙏 Credits
 
-- Original Python implementation: [AriaCast Server](https://github.com/AirPlr/Ariacast-server)
+- Original Python implementation: [AriaCast Server](https://github.com/AirPlr/Ariacast-server-python)
 - WebSocket library: [gorilla/websocket](https://github.com/gorilla/websocket)
 
 ## 📞 Support
 
-- **Issues**: [GitHub Issues](https://github.com/AirPlr/Ariacast-go/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/AirPlr/Ariacast-go/discussions)
-- **Python Version**: [AriaCast Server Issues](https://github.com/AirPlr/Ariacast-server/issues)
+- **Issues**: [GitHub Issues](https://github.com/AirPlr/Ariacast-Server-GO/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/AirPlr/Ariacast-Server-GO/discussions)
+- **Python Version**: [AriaCast Server Issues](https://github.com/AirPlr/Ariacast-server-python/issues)
 
 ---
 
